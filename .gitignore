@@ -1,0 +1,5 @@
+# Zig compiler cache
+.zig-cache
+
+# Build output
+zig-out
