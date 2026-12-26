@@ -8,8 +8,6 @@ pub fn build(b: *std.Build) void {
     const build_version =
         b.option([]const u8, "version", "Application version string") orelse zon_file.version;
 
-    const zig_version = "0.17.0"; // TODO: Change it to dynamic zig version fetch
-
     const exe = b.addExecutable(.{
         .name = "zit",
         .root_module = b.createModule(.{
@@ -21,7 +19,6 @@ pub fn build(b: *std.Build) void {
 
     const options = b.addOptions();
     options.addOption([]const u8, "version", build_version);
-    options.addOption([]const u8, "zig_version", zig_version);
     exe.root_module.addOptions("config", options);
 
     b.installArtifact(exe);
